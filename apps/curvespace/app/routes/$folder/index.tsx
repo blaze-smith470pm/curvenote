@@ -1,12 +1,10 @@
 import type { LoaderFunction } from '@remix-run/node';
-import Page, { loader as pageLoader, meta, links } from './$slug';
+import { getPage } from '~/utils';
+import Page from './$slug';
 
-export const loader: LoaderFunction = async (data): Promise<Response | null> => {
-  const { params, ...rest } = data;
-  const modified = { ...params, loadIndexPage: 'true' };
-  return pageLoader({ params: modified, ...rest });
+export const loader: LoaderFunction = async ({ request, params }) => {
+  return getPage(request, { folder: params.folder, loadIndexPage: true });
 };
 
+export { meta, links } from './$slug';
 export default Page;
-
-export { meta, links };
